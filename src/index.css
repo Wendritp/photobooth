@@ -1,0 +1,925 @@
+@import "tailwindcss";
+
+/* ============================================
+   DESIGN TOKENS - SNAP Color System
+   ============================================ */
+
+:root {
+  /* Brand Colors - Same in both modes */
+  --color-brand-primary: #B8001F;
+  --color-brand-secondary: #FB708D;
+  --color-brand-primary-hover: #9a001a;
+   --divider-line: rgba(0, 0, 0, 0.35);
+  
+  /* Light Mode Colors - almost white, clean base */
+  --color-bg: #FAFAFA;
+  --color-bg-start: #FAFAFA;
+  --color-bg-end: #FFF8F9;
+  --color-surface: #F0F1F3;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-tint: #F7F7F9;
+  --color-border: #E0E2E7;
+  --color-text-primary: #1F2937;
+  --color-text-secondary: #6B7280;
+  --color-text-muted: #9CA3AF;
+  --feature-chip-label-color: #6B7280;
+  
+  /* Glass effect */
+  --color-glass: rgba(255, 255, 255, 0.75);
+  --color-glass-border: rgba(0, 0, 0, 0.06);
+  
+  /* Sidebar Panel - Light Mode */
+  --panel-bg: rgba(255, 255, 255, 0.85);
+  --panel-border: rgba(0, 0, 0, 0.08);
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(0, 0, 0, 0.06);
+  --toggle-bg: rgba(0, 0, 0, 0.04);
+  --toggle-active-bg: #FFFFFF;
+  
+  /* Orb colors for light mode - bold and visible */
+  --orb-plum: rgba(60, 20, 50, 0.35);      /* Large, deep plum for depth */
+  --orb-red: rgba(184, 0, 31, 0.30);        /* Medium, brand presence */
+  --orb-pink: rgba(251, 112, 141, 0.25);    /* Small, accent energy */
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.dark {
+  /* Dark Mode Colors */
+  --color-bg: #0B0E14;
+  --color-bg-start: #0B0E14;
+  --color-bg-end: #0F1218;
+  --color-surface: #141826;
+  --color-surface-elevated: #1A1F2E;
+  --color-surface-tint: #12151F;
+  --color-border: #252A3A;
+  --color-text-primary: #F5F7FA;
+  --color-text-secondary: #9CA3AF;
+  --color-text-muted: #6B7280;
+  --feature-chip-label-color: #F8FAFC;
+  --divider-line: rgba(255, 255, 255, 0.25);
+  
+  /* Glass effect - dark */
+  --color-glass: rgba(20, 24, 38, 0.8);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  
+  /* Sidebar Panel - Dark Mode */
+  --panel-bg: rgba(20, 24, 38, 0.9);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-border: rgba(255, 255, 255, 0.06);
+  --toggle-bg: rgba(0, 0, 0, 0.3);
+  --toggle-active-bg: var(--color-surface);
+  
+  /* Orb colors for dark mode - layered depth, more visible */
+  --orb-plum: rgba(80, 30, 70, 0.25);       /* Large, deep plum for depth */
+  --orb-red: rgba(184, 0, 31, 0.18);         /* Medium, brand presence */
+  --orb-pink: rgba(255, 130, 160, 0.12);     /* Small, accent energy */
+  
+  /* Shadows - dark */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.feature-chip-label {
+  color: var(--feature-chip-label-color);
+}
+
+/* ============================================
+   ANIMATED BACKGROUND
+   ============================================ */
+
+.animated-bg-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Base gradient */
+.animated-bg-base {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    var(--color-bg-start) 0%,
+    var(--color-bg-end) 100%
+  );
+}
+
+/* Large ambient orbs - depth & brand presence */
+.animated-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+
+.orb-plum {
+  width: 1000px;
+  height: 1000px;
+  background: var(--orb-plum);
+  filter: blur(200px);
+  top: -15%;
+  right: -25%;
+  animation: orb-drift-slow 45s ease-in-out infinite;
+}
+
+.orb-red {
+  width: 700px;
+  height: 700px;
+  background: var(--orb-red);
+  filter: blur(150px);
+  bottom: -20%;
+  left: -15%;
+  animation: orb-drift-medium 35s ease-in-out infinite;
+}
+
+.orb-pink {
+  width: 500px;
+  height: 500px;
+  background: var(--orb-pink);
+  filter: blur(120px);
+  top: 60%;
+  right: -10%;
+  animation: orb-drift-fast 28s ease-in-out infinite;
+}
+
+@keyframes orb-drift-slow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-60px, 80px) scale(1.08); }
+}
+
+@keyframes orb-drift-medium {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(80px, -60px) scale(1.1); }
+}
+
+@keyframes orb-drift-fast {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 1; }
+  50% { transform: translate(-100px, -80px) scale(1.15); opacity: 0.8; }
+}
+
+/* Scattered gradient blobs - small organic shapes */
+.gradient-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.6;
+  will-change: transform, opacity;
+  animation: blob-float 8s ease-in-out infinite alternate;
+  
+  /* Light mode gradient */
+  background: radial-gradient(
+    ellipse at 30% 30%,
+    var(--light-color-1) 0%,
+    var(--light-color-2) 50%,
+    transparent 70%
+  );
+}
+
+.dark .gradient-blob {
+  opacity: 0.5;
+  filter: blur(45px);
+  
+  /* Dark mode gradient */
+  background: radial-gradient(
+    ellipse at 30% 30%,
+    var(--dark-color-1) 0%,
+    var(--dark-color-2) 50%,
+    transparent 70%
+  );
+}
+
+/* Blob float animation */
+@keyframes blob-float {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(15px, -20px) scale(1.1) rotate(5deg);
+  }
+  66% {
+    transform: translate(-10px, 15px) scale(0.95) rotate(-3deg);
+  }
+  100% {
+    transform: translate(20px, 10px) scale(1.05) rotate(8deg);
+  }
+}
+
+/* Film grain overlay - adds texture like the reference */
+.animated-bg-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.dark .animated-bg-grain {
+  opacity: 0.06;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animated-bg-orb {
+    animation: none !important;
+  }
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Manrope', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================
+   COMPONENT STYLES
+   ============================================ */
+
+/* Glass Panel Effect - Premium frosted glass */
+.glass {
+  background: var(--color-glass);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: 
+    0 4px 24px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.glass:hover {
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Glass card variant - for selectors and panels */
+.glass-card {
+  background: var(--color-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 16px;
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Glass subtle - lighter effect for nested elements */
+.glass-subtle {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass-subtle {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Primary Button */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-brand-primary) 0%, var(--color-brand-secondary) 100%);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(184, 0, 31, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Text colors */
+.text-primary {
+  color: var(--color-text-primary);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-brand {
+  color: var(--color-brand-primary);
+}
+
+/* Background colors */
+.bg-surface {
+  background-color: var(--color-surface);
+}
+
+.bg-elevated {
+  background-color: var(--color-surface-elevated);
+}
+
+/* Border color */
+.border-subtle {
+  border-color: var(--color-border);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+/* Floating Animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Pulse Glow Animation */
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(184, 0, 31, 0.4);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(184, 0, 31, 0.6), 0 0 60px rgba(251, 112, 141, 0.3);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Scale In Animation */
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scale-in {
+  animation: scale-in 0.5s ease-out forwards;
+}
+
+/* Fade Up Animation */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.6s ease-out forwards;
+}
+
+/* Staggered delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* ============================================
+   CAMERA STYLES
+   ============================================ */
+
+/* Camera Preview Mirror */
+.camera-mirror {
+  transform: scaleX(-1);
+}
+
+/* Ring Light - STRONG version */
+.ring-light-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.ring-light-warm {
+  background: 
+    radial-gradient(ellipse at center, 
+      transparent 0%,
+      transparent 15%,
+      rgba(255, 200, 120, 0.15) 30%,
+      rgba(255, 180, 100, 0.4) 50%,
+      rgba(255, 160, 80, 0.7) 70%,
+      rgba(255, 140, 60, 0.9) 85%,
+      rgba(255, 120, 40, 1) 100%
+    );
+}
+
+.ring-light-neutral {
+  background: 
+    radial-gradient(ellipse at center, 
+      transparent 0%,
+      transparent 15%,
+      rgba(255, 255, 255, 0.2) 30%,
+      rgba(255, 255, 255, 0.5) 50%,
+      rgba(255, 255, 255, 0.75) 70%,
+      rgba(255, 255, 255, 0.9) 85%,
+      rgba(255, 255, 255, 1) 100%
+    );
+}
+
+.ring-light-cool {
+  background: 
+    radial-gradient(ellipse at center, 
+      transparent 0%,
+      transparent 15%,
+      rgba(200, 220, 255, 0.15) 30%,
+      rgba(180, 210, 255, 0.4) 50%,
+      rgba(160, 200, 255, 0.7) 70%,
+      rgba(140, 190, 255, 0.9) 85%,
+      rgba(120, 180, 255, 1) 100%
+    );
+}
+
+/* Exposure boost when ring light is on */
+.ring-light-boost {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+  z-index: 9;
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   SIDEBAR PANEL STYLES
+   ============================================ */
+
+/* Sidebar panel - uses CSS variables for theme */
+.sidebar-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Thumbnail card base - creates card separation from panel */
+.thumbnail-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.dark .thumbnail-card {
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* Dark mode thumbnail image visibility - drop shadow on images */
+.dark .sidebar-panel img {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+}
+
+/* Scene/Pattern thumbnails in dark mode */
+.dark .sidebar-panel button[style*="background-image"] {
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Element delete button */
+.element-delete-btn {
+  position: absolute;
+  top: -22px;
+  right: -22px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #E53935;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.element-delete-btn:hover {
+  transform: scale(1.1);
+  background: #C62828;
+}
+
+/* Element toolbar (lock/duplicate/delete) */
+.element-toolbar {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(14px) saturate(170%);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  pointer-events: auto;
+}
+
+.element-rotate-label-anchor {
+  position: absolute;
+  transform: translate(-100%, -50%) translateX(-10px);
+  pointer-events: none;
+}
+
+.element-rotate-label-layer {
+  z-index: 4001;
+}
+
+.element-rotate-label {
+  background: rgba(17, 17, 17, 0.88);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 8px;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.moveable-control-box .moveable-rotation-line {
+  display: none;
+}
+
+.moveable-control-box .moveable-rotation-control {
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  margin-top: -16px;
+  background-color: #ffffff;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+  cursor: grab;
+  touch-action: none;
+  background-image: url("/assets/rotate-icon.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.moveable-control-box .moveable-control {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.18), 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.moveable-control-box .moveable-rotation-control:active {
+  cursor: grabbing;
+}
+
+.element-toolbar-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+  background: transparent;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.element-toolbar-btn:hover {
+  background: rgba(17, 17, 17, 0.08);
+  transform: translateY(-1px);
+}
+
+.element-toolbar-danger {
+  color: #E53935;
+}
+
+.element-toolbar-danger:hover {
+  background: rgba(229, 57, 53, 0.12);
+}
+
+.dark .element-toolbar {
+  background: rgba(18, 18, 22, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.dark .moveable-control-box .moveable-rotation-control {
+  background-color: rgba(18, 18, 22, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  background-image: url("/assets/rotate-icon-dark.svg");
+}
+.dark .element-rotate-label {
+  background: rgba(245, 245, 245, 0.92);
+  color: #111111;
+}
+
+.dark .element-toolbar-btn {
+  color: #F3F3F3;
+}
+
+/* ============================================
+   RESPONSIVE STYLES
+   ============================================ */
+
+/* Mobile-first responsive adjustments */
+@media (max-width: 767px) {
+  /* Prevent horizontal scroll */
+  body {
+    overflow-x: hidden;
+  }
+  
+  /* Smaller glass effect on mobile */
+  .glass {
+    border-radius: 16px;
+  }
+  
+  /* Bottom sheet styling */
+  .sidebar-panel.rounded-t-3xl {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Thumbnail cards - good touch targets */
+  .thumbnail-card {
+    border-radius: 12px;
+    min-height: 80px;
+  }
+  
+  /* Smaller delete button on mobile for better proportions */
+  .element-delete-btn {
+    top: -14px;
+    right: -14px;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+  }
+
+  .moveable-control-box .moveable-rotation-control {
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    margin-top: -17px;
+    background-size: 18px 18px;
+  }
+
+  .element-rotate-label {
+    font-size: 11px;
+    padding: 5px 7px;
+  }
+  
+  /* Hide scrollbar on mobile but keep scrolling */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Touch-friendly buttons */
+  .btn-primary {
+    min-height: 48px;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .glass {
+    border-radius: 16px;
+  }
+}
+
+/* Small desktop adjustments */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  /* Slightly tighter spacing */
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Larger touch targets */
+  .thumbnail-card {
+    min-height: 44px;
+  }
+  
+  /* Disable hover effects that don't work on touch */
+  .thumbnail-card:hover {
+    transform: none;
+  }
+  
+  /* Make delete button easier to tap */
+  .element-delete-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+  }
+
+  .moveable-control-box .moveable-rotation-control {
+    width: 36px;
+    height: 36px;
+    margin-left: -18px;
+    margin-top: -18px;
+    background-size: 18px 18px;
+  }
+}
+
+/* Orientation grid label spacing */
+.orientation-grid-label {
+  display: inline-block;
+  padding-bottom: 2px !important;
+  margin-bottom: 2px !important;
+}
+
+/* Capture flow spacing + padding */
+
+.capture-frame-wrapper {
+  width: 100%;
+}
+
+.capture-light-toggle {
+  padding: 10px 18px !important;
+  height: 45px;
+  align-items: center;
+}
+
+.capture-actions .capture-back-btn {
+  padding: 12px 18px !important;
+}
+
+.capture-actions .capture-main-btn {
+  padding: 10px 35px !important;
+}
+
+.capture-actions .capture-cancel-btn {
+  padding: 12px 18px !important;
+}
+
+.reminder-modal {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(240, 244, 255, 0.94));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
+.dark .reminder-modal {
+  background: linear-gradient(135deg, rgba(18, 20, 30, 0.95), rgba(28, 18, 30, 0.9));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
+.reminder-close {
+  background: linear-gradient(135deg, #ff5c70, #ff8a9e);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+}
+
+.dark .reminder-close {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.capture-thumbs {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.capture-thumb {
+  width: 42px;
+  height: 42px;
+}
+
+@media (min-width: 768px) {
+  .capture-thumb {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.capture-layout {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.capture-stack {
+  width: 100%;
+  max-width: 1080px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: clamp(540px, 90vh, 780px);
+  gap: -2;
+}
+
+.capture-header {
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.capture-actions {
+  min-height: 68px;
+  width: 100%;
+}
+
+/* Tone selector spacing */
+.tone-selector {
+  position: relative;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding-left: 14px; /* add a couple pixels of breathing room from the divider */
+}
+
+.tone-btn {
+  position: relative;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.tone-btn.tone-active {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.tone-btn.tone-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #ff5460, #ff8a9e);
+  opacity: 0.95;
+}
