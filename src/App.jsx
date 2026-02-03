@@ -108,8 +108,8 @@ function App() {
 
   return (
     <div className="min-h-screen relative">
-      {/* Animated Background */}
-      <AnimatedBackground />
+      {/* Animated Background
+      <AnimatedBackground /> */}
 
       {/* Theme Toggle */}
       <ThemeToggle />

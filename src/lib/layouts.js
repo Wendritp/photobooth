@@ -22,6 +22,17 @@ export const ORIENTATIONS = {
 
 // Data-driven layout configurations
 export const LAYOUTS = [
+  // ✅ NEW — 1x1 GRID
+  {
+    id: 'grid-1x1',
+    name: '1×1 Grid',
+    description: 'Single photo',
+    icon: '▢',
+    shots: 1,
+    allowedOrientations: ['vertical', 'horizontal'],
+    grid: { rows: 1, cols: 1 },
+  },
+
   {
     id: 'grid-2x2',
     name: '2×2 Grid',
@@ -31,6 +42,7 @@ export const LAYOUTS = [
     allowedOrientations: ['vertical', 'horizontal'],
     grid: { rows: 2, cols: 2 },
   },
+
   {
     id: 'grid-3x1',
     name: '3×1 Grid',
@@ -48,6 +60,7 @@ export const LAYOUTS = [
       horizontal: 9 / 16,
     },
   },
+
   {
     id: 'grid-3x2',
     name: '3×2 Grid',

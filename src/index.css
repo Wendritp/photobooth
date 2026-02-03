@@ -6,9 +6,9 @@
 
 :root {
   /* Brand Colors - Same in both modes */
-  --color-brand-primary: #B8001F;
-  --color-brand-secondary: #FB708D;
-  --color-brand-primary-hover: #9a001a;
+  --color-brand-primary: #7C3AED;
+  --color-brand-secondary: #7C3AED;
+  --color-brand-primary-hover: #AC7CFF;
    --divider-line: rgba(0, 0, 0, 0.35);
   
   /* Light Mode Colors - almost white, clean base */
